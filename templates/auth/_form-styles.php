@@ -1,50 +1,65 @@
 <style>
-    .form-grid { display: grid; gap: 16px; margin-top: 20px; }
-    label.field {
+    .card .form-grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+    }
+    .card .field-group {
+        display: block;
+        width: 100%;
+    }
+    .card label.field {
         display: block;
         margin-bottom: 6px;
         font-size: 14px;
         font-weight: 500;
-        color: var(--foreground, #0d1b2a);
+        line-height: 1.35;
+        color: #0d1b2a;
     }
-    label.field .req { color: var(--brand-red, #f20d1c); }
-    input[type=text],
-    input[type=email],
-    input[type=tel],
-    input[type=password] {
+    .card label.field .req {
+        color: #f20d1c;
+    }
+    .card .field-input {
+        display: block;
         width: 100%;
-        border: 1px solid var(--border, #d8e0ea);
+        box-sizing: border-box;
+        border: 1px solid #c5d3e0;
         border-radius: 10px;
         padding: 10px 14px;
         font: inherit;
         font-size: 14px;
-        color: var(--foreground, #0d1b2a);
+        line-height: 1.4;
+        color: #0d1b2a;
         background: #fff;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus {
+    .card .field-input::placeholder {
+        color: #94a3b8;
+    }
+    .card .field-input:focus {
         outline: none;
-        border-color: var(--electric, #00bfe7);
+        border-color: #00bfe7;
         box-shadow: 0 0 0 3px rgba(0, 191, 231, 0.2);
     }
-    .checkline {
+    .card label.checkline {
         display: flex;
-        gap: 10px;
-        align-items: flex-start;
+        gap: 8px;
+        align-items: center;
         font-size: 12px;
         line-height: 1.5;
-        color: var(--muted, #5d6f84);
+        color: #41566d;
+        cursor: pointer;
     }
-    .checkline input {
+    .card label.checkline input[type="checkbox"] {
         margin-top: 3px;
         height: 16px;
         width: 16px;
         flex-shrink: 0;
-        accent-color: var(--brand-red, #f20d1c);
+        accent-color: #f20d1c;
         border-radius: 4px;
     }
-    .btn {
-        display: inline-flex;
+    .card button.btn {
+        display: flex;
         width: 100%;
         align-items: center;
         justify-content: center;
@@ -55,25 +70,28 @@
         font: inherit;
         font-size: 15px;
         font-weight: 600;
+        line-height: 1.2;
         cursor: pointer;
         color: #fff;
-        background: var(--brand-red, #f20d1c);
+        background: #f20d1c;
         box-shadow: 0 8px 24px -8px rgba(242, 13, 28, 0.45);
         transition: background-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+        -webkit-appearance: none;
+        appearance: none;
     }
-    .btn:hover:not(:disabled) {
-        background: var(--brand-red-hover, #d90b19);
+    .card button.btn:hover:not(:disabled) {
+        background: #d90b19;
     }
-    .btn:active:not(:disabled) {
+    .card button.btn:active:not(:disabled) {
         transform: scale(0.99);
     }
-    .btn:disabled {
+    .card button.btn:disabled {
         opacity: 0.55;
         cursor: not-allowed;
         box-shadow: none;
     }
-    .errors {
-        margin: 0 0 4px;
+    .card .errors {
+        margin: 12px 0 0;
         padding: 12px 14px;
         border-radius: 10px;
         background: rgba(242, 13, 28, 0.08);
@@ -81,11 +99,11 @@
         color: #9a1020;
         font-size: 14px;
     }
-    .errors ul { margin: 6px 0 0; padding-left: 18px; }
-    .alt-link { margin-top: 18px; font-size: 14px; text-align: center; color: var(--muted, #5d6f84); }
-    .hint { font-size: 12px; color: var(--muted, #5d6f84); margin-top: 4px; }
-    .split-hint {
-        margin-top: 4px;
+    .card .errors ul { margin: 6px 0 0; padding-left: 18px; }
+    .card .alt-link { margin-top: 16px; font-size: 14px; text-align: center; }
+    .card .hint { font-size: 12px; color: #667e96; margin-top: 4px; }
+    .card .split-hint {
+        margin-top: 0;
         padding: 10px 12px;
         border-radius: 10px;
         background: rgba(0, 191, 231, 0.08);
@@ -93,13 +111,12 @@
         color: #356177;
     }
     @media (max-width: 400px) {
-        input[type=text],
-        input[type=email],
-        input[type=tel],
-        input[type=password] {
+        .card .field-input {
             min-height: 44px;
             font-size: 16px;
         }
-        .btn { min-height: 48px; }
+        .card button.btn {
+            min-height: 48px;
+        }
     }
 </style>

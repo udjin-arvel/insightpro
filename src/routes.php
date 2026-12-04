@@ -27,8 +27,14 @@ return function (App $app, Engine $templates): void {
     $guest = new GuestMiddleware('/education');
     $requireAuth = new AuthMiddleware('/login');
 
+    $redirectSitePrefix = static function (Response $response): Response {
+        return $response->withHeader('Location', '/')->withStatus(301);
+    };
+    $app->get('/_site', $redirectSitePrefix);
+    $app->get('/_site/', $redirectSitePrefix);
+
     $app->get('/', function (Request $request, Response $response): Response {
-        $landingIndex = dirname(__DIR__) . '/public/_site/index.html';
+        $landingIndex = dirname(__DIR__) . '/storage/landing-index.html';
         if (!is_readable($landingIndex)) {
             $response->getBody()->write(
                 '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ИНСАЙТПРО</title></head>'

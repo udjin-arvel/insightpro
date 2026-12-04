@@ -97,7 +97,7 @@ export function WhyResultsCta({ onCtaClick }: WhyResultsCtaProps) {
       <section className="bg-background py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-surface-light p-6 shadow-xs sm:p-8">
-            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-3 md:flex-row">
               <div>
                 <h2 className="font-display text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">
                   Результат для вашего бизнеса

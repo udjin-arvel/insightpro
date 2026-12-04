@@ -11,7 +11,7 @@
         .course-logout-form button { width: 100%; }
         .course-account {
             max-width: 1440px;
-            margin: 12px auto 0;
+            height: 50px;
             padding: 0 18px;
             display: flex;
             justify-content: flex-end;

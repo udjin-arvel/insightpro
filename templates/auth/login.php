@@ -1,11 +1,14 @@
 <?php $this->layout('layout', ['title' => $title]); ?>
+
+<?php $this->start('styles'); ?>
 <?php $this->insert('auth/_form-styles'); ?>
+<?php $this->stop(); ?>
 
 <?php $this->start('main'); ?>
 <article class="card">
     <div class="eyebrow">INSIGHTPRO × КВАНТ</div>
     <h1>Вход в курс</h1>
-    <p class="lead">Email или телефон и пароль, которые вы указали при регистрации.</p>
+    <p>Email или телефон и пароль, которые вы указали при регистрации.</p>
 
     <?php if (!empty($errors)): ?>
         <div class="errors">
@@ -22,15 +25,17 @@
         <?= $this->csrf_field() ?>
         <input type="hidden" name="next" value="<?= $this->e($next ?? '/education') ?>">
 
-        <div>
+        <div class="field-group">
             <label class="field" for="login">Email или телефон <span class="req">*</span></label>
-            <input id="login" name="login" type="text" autocomplete="username"
+            <input class="field-input" id="login" name="login" type="text" autocomplete="username"
+                   placeholder="name@company.ru"
                    value="<?= $this->e($old['login'] ?? '') ?>" required>
         </div>
 
-        <div>
+        <div class="field-group">
             <label class="field" for="password">Пароль <span class="req">*</span></label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <input class="field-input" id="password" name="password" type="password"
+                   autocomplete="current-password" placeholder="Пароль" required>
         </div>
 
         <label class="checkline">

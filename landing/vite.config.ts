@@ -17,6 +17,9 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    base: "/_site/",
+    base: "/",
+    build: {
+      assetsDir: "_site/assets",
+    },
   },
 });

@@ -1,0 +1,5 @@
+# Главная отдаётся только с /. Если index.html остался в каталоге — на корень.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^index\.html$ / [R=301,L]
+</IfModule>

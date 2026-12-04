@@ -330,7 +330,7 @@ export function ApplicationFormSection({
                   <div className="pt-1">
                     <button
                       type="submit"
-                      disabled={submitting}
+                      disabled={submitting || !values.consent}
                       className="cta-button inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:text-base"
                     >
                       <span>{submitting ? "Отправка…" : "Отправить заявку"}</span>
