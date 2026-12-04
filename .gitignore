@@ -1,0 +1,4 @@
+/vendor/
+/.env
+/.project/
+db_data/
