@@ -108,7 +108,25 @@ $replacements = [
 ];
 $jsText = str_replace(array_keys($replacements), array_values($replacements), $jsText);
 
-file_put_contents($root . '/public/assets/course.css', rtrim(implode('', $css)) . "\n");
+$cssText = rtrim(implode('', $css));
+// Фирменный блок переопределяет .wrap без display:grid — без этого колонки схлопываются.
+$cssText = str_replace(
+    '.wrap{max-width:1440px;margin:22px auto 28px;padding:0 18px;grid-template-columns:',
+    '.wrap{max-width:1440px;margin:22px auto 28px;padding:0 18px;display:grid;grid-template-columns:',
+    $cssText,
+);
+$navWrapFix = <<<'CSS'
+
+/* Правки вёрстки навигации (длинные названия этапов и уроков) */
+aside{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;overflow-x:hidden}
+aside .group-title{overflow-wrap:anywhere;line-height:1.45}
+aside .day{align-items:flex-start;min-width:0}
+aside .day-name{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.4}
+CSS;
+if (!str_contains($cssText, 'aside .day-name{min-width:0')) {
+    $cssText .= $navWrapFix;
+}
+file_put_contents($root . '/public/assets/course.css', $cssText . "\n");
 $jsText = preg_replace('/\s*renderNav\(\);renderProgress\(\);renderDay\(\);\s*\z/', "\n", $jsText);
 file_put_contents($root . '/public/assets/course.js', $jsText);
 

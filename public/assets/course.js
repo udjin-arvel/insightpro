@@ -2722,7 +2722,7 @@ async function buildLessonReportHTML(i){
  ${st.ropComment?`<div class="callout"><b>Комментарий РОПа:</b> ${reportEscape(st.ropComment)}</div>`:""}
  <section><h2>Ответы и результаты</h2><table><thead><tr><th style="width:44%">Вопрос / задание / критерий</th><th>Ответ сотрудника</th></tr></thead><tbody>${rowsHTML}</tbody></table></section>
  <section><h2>Приложенные файлы</h2>${attachmentHTML}</section>
- <footer>INSIGHTPRO · Отчёт сформирован из учебного кабинета. Ответы и отметки сохраняются локально в браузере. Решение РОПа в этом автономном файле является локальной отметкой и не заменяет официальную фиксацию в КВАНТ.</footer>
+ <footer>INSIGHTPRO · Отчёт сформирован из учебного кабинета. INSIGHTPRO · Отчёт сформирован на сервере. Решение РОПа в отчёте — локальная отметка в учебном кабинете.</footer>
  </body></html>`;
 }
 function downloadHtmlFile(html,filename){
@@ -2750,7 +2750,7 @@ function saveCurrentLesson(){
  const el=document.getElementById("lessonSaveStatus");if(el)el.textContent="Ответы, учебный журнал и локальные отметки сохранены на сервере.";
 }
 function reportActionsHTML(){
- return `<div class="lesson-report-panel"><h3>Учебный материал и отчёт</h3><p>Материал и ответы сохраняются раздельно. HTML-файлы можно открыть в браузере; для PDF используйте кнопку печати и выберите «Сохранить как PDF».</p><div class="actions"><button class="action" onclick="saveCurrentLesson()">Сохранить ответы</button><button class="action" onclick="downloadLessonMaterial()">Скачать учебный материал (HTML)</button><button class="action" onclick="printLessonMaterial()">Печать материала / PDF</button><button class="action" onclick="downloadLessonReport()">Скачать отчёт с ответами (HTML)</button><button class="action primary" onclick="printLessonReport()">Печать отчёта / PDF</button></div><div class="status" id="lessonSaveStatus">PDF создаётся через окно печати браузера. Прямое формирование PDF без браузера в этой автономной версии не используется.</div></div>`;
+ return `<div class="lesson-report-panel"><h3>Учебный материал и отчёт</h3><p>Материал и ответы сохраняются раздельно. HTML-файлы можно открыть в браузере; для PDF используйте кнопку печати и выберите «Сохранить как PDF».</p><div class="actions"><button class="action" onclick="saveCurrentLesson()">Сохранить ответы</button><button class="action" onclick="downloadLessonMaterial()">Скачать учебный материал (HTML)</button><button class="action" onclick="printLessonMaterial()">Печать материала / PDF</button><button class="action" onclick="downloadLessonReport()">Скачать отчёт с ответами (HTML)</button><button class="action primary" onclick="printLessonReport()">Печать отчёта / PDF</button></div><div class="status" id="lessonSaveStatus">Отчёт с ответами скачивается с сервера (HTML). PDF — через печать скачанного файла.</div></div>`;
 }
 function attachProfileListeners(){
  document.getElementById("studentName")?.addEventListener("input",saveStudentProfile);

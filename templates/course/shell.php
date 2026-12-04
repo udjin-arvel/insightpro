@@ -1,18 +1,26 @@
+<?php
+$courseCssPath = dirname(__DIR__, 2) . '/public/assets/course.css';
+$courseCssVer = is_readable($courseCssPath) ? (string) filemtime($courseCssPath) : '1';
+?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $this->e($title ?? 'Курс — INSIGHTPRO × КВАНТ') ?></title>
-    <link rel="stylesheet" href="/assets/course.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/course.css?v=<?= $this->e($courseCssVer) ?>">
     <style>
         .course-toolbar { flex-direction: column; align-items: stretch; }
         .course-logout-form { margin: 0; }
         .course-logout-form button { width: 100%; }
         .course-account {
             max-width: 1440px;
-            height: 50px;
-            padding: 0 18px;
+            margin: 0 auto;
+            min-height: 50px;
+            padding: 10px 18px 4px;
             display: flex;
             justify-content: flex-end;
             gap: 12px;
@@ -46,7 +54,7 @@
         }
     </style>
 </head>
-<body>
+<body class="course-page">
 <div class="course-account">
     <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
     <?php if (($user['role'] ?? '') === 'admin'): ?>
