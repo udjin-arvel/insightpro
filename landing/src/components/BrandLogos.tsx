@@ -2,12 +2,12 @@ export function InsightProLogo({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className ?? ""}`}>
       <img
-        src="/assets/logo.webp"
+        src="/_site/favicon.png"
         alt=""
         width="36"
-        height="34"
+        height="36"
         aria-hidden="true"
-        className="h-[34px] w-9 shrink-0 object-contain lg:max-2xl:hidden"
+        className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
       />
       <span className="font-display text-lg font-extrabold tracking-wide leading-none sm:text-xl">
         <span className="text-on-dark">ИНСАЙТ</span>

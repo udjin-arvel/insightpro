@@ -197,41 +197,95 @@
 }
 
 @utility hero-card {
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--navy-mid) 82%, transparent),
-    color-mix(in oklab, var(--navy-deep) 88%, transparent)
-  );
+  position: relative;
+  isolation: isolate;
   border: 1px solid color-mix(in oklab, var(--cyan-glow) 28%, transparent);
-  backdrop-filter: blur(12px);
   transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+
+  /* Blur on the card itself drops the text layer in Chromium while scrolling under the pointer. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--navy-mid) 82%, transparent),
+      color-mix(in oklab, var(--navy-deep) 88%, transparent)
+    );
+    backdrop-filter: blur(12px);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid color-mix(in oklab, var(--cyan-glow) 28%, transparent);
+    transition: border-color 200ms ease;
+  }
 
   &:hover {
     border-color: color-mix(in oklab, var(--cyan-glow) 70%, transparent);
     transform: translateY(-2px);
     box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--cyan-glow) 35%, transparent);
   }
+
+  &:hover::after {
+    border-color: color-mix(in oklab, var(--cyan-glow) 70%, transparent);
+  }
 }
 
 @utility hero-card-featured {
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--navy-mid) 88%, transparent),
-    color-mix(in oklab, var(--navy-deep) 92%, transparent)
-  );
+  position: relative;
+  isolation: isolate;
   border: 1.5px solid color-mix(in oklab, var(--cyan-glow) 68%, transparent);
-  box-shadow:
-    0 0 28px -8px color-mix(in oklab, var(--cyan-glow) 45%, transparent),
-    inset 0 0 18px -10px color-mix(in oklab, var(--cyan-glow) 35%, transparent);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 0 28px -8px color-mix(in oklab, var(--cyan-glow) 45%, transparent);
   transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--navy-mid) 88%, transparent),
+      color-mix(in oklab, var(--navy-deep) 92%, transparent)
+    );
+    box-shadow: inset 0 0 18px -10px color-mix(in oklab, var(--cyan-glow) 35%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1.5px solid color-mix(in oklab, var(--cyan-glow) 68%, transparent);
+    transition: border-color 200ms ease;
+  }
 
   &:hover {
     border-color: var(--cyan-glow);
     transform: translateY(-2px);
-    box-shadow:
-      0 0 36px -6px color-mix(in oklab, var(--cyan-glow) 60%, transparent),
-      inset 0 0 22px -10px color-mix(in oklab, var(--cyan-glow) 45%, transparent);
+    box-shadow: 0 0 36px -6px color-mix(in oklab, var(--cyan-glow) 60%, transparent);
+  }
+
+  &:hover::after {
+    border-color: var(--cyan-glow);
+  }
+
+  &:hover::before {
+    box-shadow: inset 0 0 22px -10px color-mix(in oklab, var(--cyan-glow) 45%, transparent);
   }
 }
 
