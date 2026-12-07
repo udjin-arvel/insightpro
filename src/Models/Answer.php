@@ -11,6 +11,7 @@ final class Answer
 {
     public const BUNDLE_KEY = '__lesson_bundle__';
     public const PROFILE_KEY = '__profile__';
+    public const NAVIGATOR_CARD_KEY = '__navigator_card__';
 
     public static function upsert(int $userId, int $lessonId, string $activityKey, array $data): void
     {
@@ -74,9 +75,37 @@ final class Answer
         return is_array($data) ? $data : null;
     }
 
+    public static function getByKey(int $userId, int $lessonId, string $activityKey): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT answer_data FROM answers
+             WHERE user_id = :user_id AND lesson_id = :lesson_id AND activity_key = :activity_key LIMIT 1'
+        );
+        $stmt->execute([
+            'user_id' => $userId,
+            'lesson_id' => $lessonId,
+            'activity_key' => $activityKey,
+        ]);
+        $row = $stmt->fetch();
+        if (!$row) {
+            return null;
+        }
+        $data = json_decode((string) $row['answer_data'], true);
+
+        return is_array($data) ? $data : null;
+    }
+
     public static function deleteAllForUser(int $userId): void
     {
-        $stmt = Database::connect()->prepare('DELETE FROM answers WHERE user_id = :user_id');
-        $stmt->execute(['user_id' => $userId]);
+        $stmt = Database::connect()->prepare(
+            'DELETE FROM answers
+             WHERE user_id = :user_id
+               AND NOT (lesson_id = :nav_lesson AND activity_key = :nav_key)'
+        );
+        $stmt->execute([
+            'user_id' => $userId,
+            'nav_lesson' => -2,
+            'nav_key' => self::NAVIGATOR_CARD_KEY,
+        ]);
     }
 }

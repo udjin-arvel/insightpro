@@ -57,6 +57,7 @@ $courseCssVer = is_readable($courseCssPath) ? (string) filemtime($courseCssPath)
 <body class="course-page">
 <div class="course-account">
     <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
+    <a href="/navigator">Навигатор</a>
     <?php if (($user['role'] ?? '') === 'admin'): ?>
         <a href="/admin">Админка</a>
     <?php endif; ?>

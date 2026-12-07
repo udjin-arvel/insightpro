@@ -7,7 +7,9 @@ use App\Controllers\Api\CourseApiController;
 use App\Controllers\Api\LeadApiController;
 use App\Controllers\AdminController;
 use App\Controllers\AuthController;
+use App\Controllers\Api\NavigatorApiController;
 use App\Controllers\CourseController;
+use App\Controllers\NavigatorController;
 use App\Database;
 use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
@@ -20,6 +22,8 @@ use Slim\App;
 return function (App $app, Engine $templates): void {
     $auth = new AuthController($templates);
     $course = new CourseController($templates);
+    $navigator = new NavigatorController($templates);
+    $navigatorApi = new NavigatorApiController();
     $courseApi = new CourseApiController();
     $attachmentApi = new AttachmentApiController();
     $admin = new AdminController($templates);
@@ -94,11 +98,16 @@ return function (App $app, Engine $templates): void {
 
     $app->get('/education', [$course, 'index'])->add($requireAuth);
 
+    $app->get('/navigator', [$navigator, 'index'])->add($requireAuth);
+
     $app->get('/course', function (Request $request, Response $response): Response {
         return $response->withHeader('Location', '/education')->withStatus(301);
     });
 
-    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $requireAuth) {
+    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $navigatorApi, $requireAuth) {
+        $group->get('/navigator/card', [$navigatorApi, 'getCard']);
+        $group->put('/navigator/card', [$navigatorApi, 'saveCard']);
+
         $group->get('/course/state', [$courseApi, 'state']);
         $group->get('/course/lessons/{lessonId}/report', [$courseApi, 'lessonReport']);
         $group->put('/course/lessons/{lessonId}', [$courseApi, 'saveLesson']);
