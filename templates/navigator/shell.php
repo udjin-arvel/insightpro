@@ -55,6 +55,7 @@ $navCardJsVer = is_readable($navCardJsPath) ? (string) filemtime($navCardJsPath)
         <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
         <a href="/education">Курс</a>
         <a href="/kp">Конструктор КП</a>
+        <a href="/perepiska">Переписка</a>
         <?php if (($user['role'] ?? '') === 'admin'): ?>
             <a href="/admin">Админка</a>
         <?php endif; ?>
@@ -65,6 +66,7 @@ $navCardJsVer = is_readable($navCardJsPath) ? (string) filemtime($navCardJsPath)
     <?php else: ?>
         <a href="/login?next=/navigator">Войти</a>
         <a href="/kp">Конструктор КП</a>
+        <a href="/perepiska">Переписка</a>
     <?php endif; ?>
 </div>
 

@@ -9,9 +9,11 @@ use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\Api\KpApiController;
 use App\Controllers\Api\NavigatorApiController;
+use App\Controllers\Api\PerepiskaApiController;
 use App\Controllers\CourseController;
 use App\Controllers\KpController;
 use App\Controllers\NavigatorController;
+use App\Controllers\PerepiskaController;
 use App\Support\PageAccess;
 use App\Database;
 use App\Middleware\AdminMiddleware;
@@ -29,6 +31,8 @@ return function (App $app, Engine $templates): void {
     $navigatorApi = new NavigatorApiController();
     $kp = new KpController($templates);
     $kpApi = new KpApiController();
+    $perepiska = new PerepiskaController($templates);
+    $perepiskaApi = new PerepiskaApiController();
     $courseApi = new CourseApiController();
     $attachmentApi = new AttachmentApiController();
     $admin = new AdminController($templates);
@@ -113,16 +117,21 @@ return function (App $app, Engine $templates): void {
 
     $app->get('/kp', [$kp, 'index']);
 
+    $app->get('/perepiska', [$perepiska, 'index']);
+
     $app->get('/course', function (Request $request, Response $response): Response {
         return $response->withHeader('Location', '/education')->withStatus(301);
     });
 
-    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $navigatorApi, $kpApi, $requireAuth) {
+    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $navigatorApi, $kpApi, $perepiskaApi, $requireAuth) {
         $group->get('/navigator/card', [$navigatorApi, 'getCard']);
         $group->put('/navigator/card', [$navigatorApi, 'saveCard']);
 
         $group->get('/kp/card', [$kpApi, 'getCard']);
         $group->put('/kp/card', [$kpApi, 'saveCard']);
+
+        $group->get('/perepiska/card', [$perepiskaApi, 'getCard']);
+        $group->put('/perepiska/card', [$perepiskaApi, 'saveCard']);
 
         $group->get('/course/state', [$courseApi, 'state']);
         $group->get('/course/lessons/{lessonId}/report', [$courseApi, 'lessonReport']);

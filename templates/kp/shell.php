@@ -21,6 +21,7 @@ $loggedIn = !empty($logged_in);
         <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Пользователь') ?></span>
         <a href="/education">Курс</a>
         <a href="/navigator">Навигатор</a>
+        <a href="/perepiska">Переписка</a>
         <?php if (($user['role'] ?? '') === 'admin'): ?>
             <a href="/admin">Админка</a>
         <?php endif; ?>

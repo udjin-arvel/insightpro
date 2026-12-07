@@ -13,6 +13,7 @@ final class Answer
     public const PROFILE_KEY = '__profile__';
     public const NAVIGATOR_CARD_KEY = '__navigator_card__';
     public const KP_CARD_KEY = '__kp_card__';
+    public const PEREPISKA_CARD_KEY = '__perepiska_card__';
 
     public static function upsert(int $userId, int $lessonId, string $activityKey, array $data): void
     {
@@ -104,6 +105,7 @@ final class Answer
                AND NOT (
                  (lesson_id = :nav_lesson AND activity_key = :nav_key)
                  OR (lesson_id = :kp_lesson AND activity_key = :kp_key)
+                 OR (lesson_id = :per_lesson AND activity_key = :per_key)
                )'
         );
         $stmt->execute([
@@ -112,6 +114,8 @@ final class Answer
             'nav_key' => self::NAVIGATOR_CARD_KEY,
             'kp_lesson' => -3,
             'kp_key' => self::KP_CARD_KEY,
+            'per_lesson' => -4,
+            'per_key' => self::PEREPISKA_CARD_KEY,
         ]);
     }
 }
