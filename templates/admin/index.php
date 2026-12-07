@@ -1,4 +1,8 @@
-<?php $this->layout('layout', ['title' => $title]); ?>
+<?php $this->layout('layout-account', [
+    'title' => $title,
+    'user' => $admin,
+    'login_next' => '/admin',
+]); ?>
 
 <?php $this->start('styles'); ?>
 <?php $this->insert('admin/_styles'); ?>

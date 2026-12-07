@@ -1,6 +1,6 @@
 :root{--ink:#17212b;--muted:#667482;--line:#e4e9ee;--bg:#f4f6f8;--panel:#fff;--accent:#2457a6;--accent2:#eaf1fb;--green:#16794b;--amber:#9a6500}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
-header{background:#14263d;color:#fff;padding:26px max(22px,calc((100vw - 1440px)/2));}
+header{background:#14263d;color:#fff;padding:26px max(22px,calc(50% - 720px));}
 header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#b9c9dc}
 header h1{font-size:27px;line-height:1.2;margin:8px 0}header p{margin:6px 0;color:#d5dfeb;max-width:850px}
 .wrap{max-width:1440px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px}
@@ -93,7 +93,7 @@ footer{max-width:1440px;margin:0 auto 30px;padding:0 18px;color:var(--muted);fon
 }
 html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 50% -18%,rgba(0,119,255,.25),transparent 42%),linear-gradient(145deg,#061329 0%,#071b35 52%,#041126 100%);background-attachment:fixed;color:var(--ink)}
-.brand-header{position:relative;overflow:hidden;padding:24px max(22px,calc((100vw - 1440px)/2));background:radial-gradient(ellipse at 80% 10%,rgba(0,205,255,.20),transparent 36%),linear-gradient(112deg,#041127 0%,#08264b 58%,#06152b 100%);border-bottom:1px solid rgba(0,213,245,.75);box-shadow:0 12px 34px rgba(0,0,0,.24)}
+.brand-header{position:relative;overflow:hidden;padding:24px max(22px,calc(50% - 720px));background:radial-gradient(ellipse at 80% 10%,rgba(0,205,255,.20),transparent 36%),linear-gradient(112deg,#041127 0%,#08264b 58%,#06152b 100%);border-bottom:1px solid rgba(0,213,245,.75);box-shadow:0 12px 34px rgba(0,0,0,.24)}
 .brand-header:after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#00d5f5 28%,#00aaff 70%,transparent);opacity:.9}
 .header-inner{position:relative;z-index:1;max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:26px}
 .brand-mark{width:142px;height:142px;object-fit:contain;flex:none;border-radius:50%;filter:drop-shadow(0 0 16px rgba(0,199,255,.24))}

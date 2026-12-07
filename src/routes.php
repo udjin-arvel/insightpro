@@ -14,6 +14,7 @@ use App\Controllers\CourseController;
 use App\Controllers\KpController;
 use App\Controllers\NavigatorController;
 use App\Controllers\PerepiskaController;
+use App\Controllers\ProfileController;
 use App\Support\PageAccess;
 use App\Database;
 use App\Middleware\AdminMiddleware;
@@ -36,6 +37,7 @@ return function (App $app, Engine $templates): void {
     $courseApi = new CourseApiController();
     $attachmentApi = new AttachmentApiController();
     $admin = new AdminController($templates);
+    $profile = new ProfileController($templates);
     $leadApi = new LeadApiController();
     $guest = new GuestMiddleware('/education');
     $requireAuth = new AuthMiddleware('/login');
@@ -104,6 +106,8 @@ return function (App $app, Engine $templates): void {
     });
 
     $app->post('/logout', [$auth, 'logout'])->add($requireAuth);
+
+    $app->get('/profile', [$profile, 'index'])->add($requireAuth);
 
     $educationRoute = $app->get('/education', [$course, 'index']);
     if (PageAccess::educationRequiresAuth()) {

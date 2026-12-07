@@ -1,0 +1,83 @@
+/* Одинаковая ширина и отступы, как у .wrap курса (1440px + 18px по бокам). */
+html {
+    scrollbar-gutter: stable;
+}
+
+.account-bar-shell {
+    width: 100%;
+    background: #06152b;
+    /* Не наследовать Inter с /education — иначе ширина пунктов и «жирность» пляшут при FOUT. */
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    font-synthesis: none;
+}
+
+.account-bar {
+    box-sizing: border-box;
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: 50px;
+    padding: 0 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+    color: #9fb3c8;
+    width: 100%;
+}
+
+.account-bar a,
+.account-bar a:visited {
+    color: #5ce8ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.account-bar a:hover,
+.account-bar a:focus-visible {
+    color: #5ce8ff;
+    text-decoration: underline;
+}
+
+.account-bar form {
+    margin: 0;
+    display: inline;
+}
+
+.account-bar button {
+    border: 1px solid rgba(0, 213, 245, 0.35);
+    background: transparent;
+    color: #dffaff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 600;
+}
+
+.account-bar button:hover,
+.account-bar button:focus-visible {
+    color: #dffaff;
+    text-decoration: underline;
+}
+
+.account-bar__label {
+    color: #9fb3c8;
+}
+
+@media (max-width: 400px) {
+    .account-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 10px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .account-bar button {
+        min-height: 44px;
+    }
+}

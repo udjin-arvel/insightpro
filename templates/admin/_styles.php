@@ -1,9 +1,4 @@
 <style>
-    body:has(.admin-panel) {
-        align-items: start;
-        padding-top: 32px;
-        padding-bottom: 32px;
-    }
     .card.admin-panel {
         width: min(1024px, 100%);
         max-width: 100%;

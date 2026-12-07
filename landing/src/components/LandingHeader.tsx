@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, MessageSquare } from "lucide-react";
-import { InsightProLogo } from "@/components/BrandLogos";
+import { InsightProWordmark } from "@/components/BrandLogos";
 import { NAV_ITEMS } from "@/lib/landing-data";
 import {
   Sheet,
@@ -28,9 +28,29 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-on-dark/10 bg-navy-deep/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:px-6 xl:px-8">
-        <a href="#top" aria-label="ИНСАЙТПРО — на главную" className="flex shrink-0 items-center">
-          <InsightProLogo />
-        </a>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <a
+            href="/profile"
+            aria-label="Личный кабинет"
+            className="flex shrink-0 items-center rounded-lg ring-offset-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
+          >
+            <img
+              src="/_site/favicon.png"
+              alt=""
+              width={36}
+              height={36}
+              aria-hidden="true"
+              className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
+            />
+          </a>
+          <a
+            href="#top"
+            aria-label="ИНСАЙТПРО — на главную"
+            className="flex shrink-0 items-center rounded-lg ring-offset-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
+          >
+            <InsightProWordmark className="text-lg sm:text-xl" />
+          </a>
+        </div>
 
         <nav
           aria-label="Основная навигация"
