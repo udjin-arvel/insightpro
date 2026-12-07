@@ -12,6 +12,7 @@ final class Answer
     public const BUNDLE_KEY = '__lesson_bundle__';
     public const PROFILE_KEY = '__profile__';
     public const NAVIGATOR_CARD_KEY = '__navigator_card__';
+    public const KP_CARD_KEY = '__kp_card__';
 
     public static function upsert(int $userId, int $lessonId, string $activityKey, array $data): void
     {
@@ -100,12 +101,17 @@ final class Answer
         $stmt = Database::connect()->prepare(
             'DELETE FROM answers
              WHERE user_id = :user_id
-               AND NOT (lesson_id = :nav_lesson AND activity_key = :nav_key)'
+               AND NOT (
+                 (lesson_id = :nav_lesson AND activity_key = :nav_key)
+                 OR (lesson_id = :kp_lesson AND activity_key = :kp_key)
+               )'
         );
         $stmt->execute([
             'user_id' => $userId,
             'nav_lesson' => -2,
             'nav_key' => self::NAVIGATOR_CARD_KEY,
+            'kp_lesson' => -3,
+            'kp_key' => self::KP_CARD_KEY,
         ]);
     }
 }

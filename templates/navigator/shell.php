@@ -51,15 +51,21 @@ $navCardJsVer = is_readable($navCardJsPath) ? (string) filemtime($navCardJsPath)
 </head>
 <body class="navigator-page">
 <div class="course-account">
-    <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
-    <a href="/education">Курс</a>
-    <?php if (($user['role'] ?? '') === 'admin'): ?>
-        <a href="/admin">Админка</a>
+    <?php if (!empty($user)): ?>
+        <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
+        <a href="/education">Курс</a>
+        <a href="/kp">Конструктор КП</a>
+        <?php if (($user['role'] ?? '') === 'admin'): ?>
+            <a href="/admin">Админка</a>
+        <?php endif; ?>
+        <form method="post" action="/logout">
+            <?= $this->csrf_field() ?>
+            <button type="submit">Выйти</button>
+        </form>
+    <?php else: ?>
+        <a href="/login?next=/navigator">Войти</a>
+        <a href="/kp">Конструктор КП</a>
     <?php endif; ?>
-    <form method="post" action="/logout">
-        <?= $this->csrf_field() ?>
-        <button type="submit">Выйти</button>
-    </form>
 </div>
 
 <?php $this->insert('navigator/body.partial') ?>

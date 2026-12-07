@@ -7,9 +7,12 @@ use App\Controllers\Api\CourseApiController;
 use App\Controllers\Api\LeadApiController;
 use App\Controllers\AdminController;
 use App\Controllers\AuthController;
+use App\Controllers\Api\KpApiController;
 use App\Controllers\Api\NavigatorApiController;
 use App\Controllers\CourseController;
+use App\Controllers\KpController;
 use App\Controllers\NavigatorController;
+use App\Support\PageAccess;
 use App\Database;
 use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
@@ -24,6 +27,8 @@ return function (App $app, Engine $templates): void {
     $course = new CourseController($templates);
     $navigator = new NavigatorController($templates);
     $navigatorApi = new NavigatorApiController();
+    $kp = new KpController($templates);
+    $kpApi = new KpApiController();
     $courseApi = new CourseApiController();
     $attachmentApi = new AttachmentApiController();
     $admin = new AdminController($templates);
@@ -96,17 +101,28 @@ return function (App $app, Engine $templates): void {
 
     $app->post('/logout', [$auth, 'logout'])->add($requireAuth);
 
-    $app->get('/education', [$course, 'index'])->add($requireAuth);
+    $educationRoute = $app->get('/education', [$course, 'index']);
+    if (PageAccess::educationRequiresAuth()) {
+        $educationRoute->add($requireAuth);
+    }
 
-    $app->get('/navigator', [$navigator, 'index'])->add($requireAuth);
+    $navigatorRoute = $app->get('/navigator', [$navigator, 'index']);
+    if (PageAccess::navigatorRequiresAuth()) {
+        $navigatorRoute->add($requireAuth);
+    }
+
+    $app->get('/kp', [$kp, 'index']);
 
     $app->get('/course', function (Request $request, Response $response): Response {
         return $response->withHeader('Location', '/education')->withStatus(301);
     });
 
-    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $navigatorApi, $requireAuth) {
+    $app->group('/api', function ($group) use ($courseApi, $attachmentApi, $navigatorApi, $kpApi, $requireAuth) {
         $group->get('/navigator/card', [$navigatorApi, 'getCard']);
         $group->put('/navigator/card', [$navigatorApi, 'saveCard']);
+
+        $group->get('/kp/card', [$kpApi, 'getCard']);
+        $group->put('/kp/card', [$kpApi, 'saveCard']);
 
         $group->get('/course/state', [$courseApi, 'state']);
         $group->get('/course/lessons/{lessonId}/report', [$courseApi, 'lessonReport']);

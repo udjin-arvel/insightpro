@@ -56,15 +56,21 @@ $courseCssVer = is_readable($courseCssPath) ? (string) filemtime($courseCssPath)
 </head>
 <body class="course-page">
 <div class="course-account">
-    <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
-    <a href="/navigator">Навигатор</a>
-    <?php if (($user['role'] ?? '') === 'admin'): ?>
-        <a href="/admin">Админка</a>
+    <?php if (!empty($user)): ?>
+        <span><?= $this->e($user['email'] ?? $user['phone'] ?? 'Студент') ?></span>
+        <a href="/navigator">Навигатор</a>
+        <a href="/kp">Конструктор КП</a>
+        <?php if (($user['role'] ?? '') === 'admin'): ?>
+            <a href="/admin">Админка</a>
+        <?php endif; ?>
+        <form method="post" action="/logout">
+            <?= $this->csrf_field() ?>
+            <button type="submit">Выйти</button>
+        </form>
+    <?php else: ?>
+        <a href="/login?next=/education">Войти</a>
+        <a href="/kp">Конструктор КП</a>
     <?php endif; ?>
-    <form method="post" action="/logout">
-        <?= $this->csrf_field() ?>
-        <button type="submit">Выйти</button>
-    </form>
 </div>
 
 <?php $this->insert('course/body.partial') ?>
