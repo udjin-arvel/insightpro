@@ -1,0 +1,72 @@
+/* Единый скроллбар боковых колонок: 8px, тонкий; цвета — по странице. */
+
+.first-day-page .side,
+.guide-page > nav,
+.sales-meeting-page .layout > aside,
+.navigator-page .layout > aside,
+.perepiska-page .layout > aside {
+    scrollbar-width: thin;
+}
+
+.first-day-page .side::-webkit-scrollbar,
+.guide-page > nav::-webkit-scrollbar,
+.sales-meeting-page .layout > aside::-webkit-scrollbar,
+.navigator-page .layout > aside::-webkit-scrollbar,
+.perepiska-page .layout > aside::-webkit-scrollbar {
+    width: 8px;
+}
+
+.first-day-page .side::-webkit-scrollbar-thumb,
+.guide-page > nav::-webkit-scrollbar-thumb,
+.sales-meeting-page .layout > aside::-webkit-scrollbar-thumb,
+.navigator-page .layout > aside::-webkit-scrollbar-thumb,
+.perepiska-page .layout > aside::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.first-day-page .side {
+    scrollbar-color: #5a7a92 #132b3b;
+}
+
+.first-day-page .side::-webkit-scrollbar-track {
+    background: #132b3b;
+}
+
+.first-day-page .side::-webkit-scrollbar-thumb {
+    background: #5a7a92;
+    border-color: #132b3b;
+}
+
+.guide-page > nav {
+    scrollbar-color: #c5d4e4 #f3f7fc;
+}
+
+.guide-page > nav::-webkit-scrollbar-track {
+    background: #f3f7fc;
+}
+
+.guide-page > nav::-webkit-scrollbar-thumb {
+    background: #c5d4e4;
+    border-color: #f3f7fc;
+}
+
+.sales-meeting-page .layout > aside,
+.navigator-page .layout > aside,
+.perepiska-page .layout > aside {
+    scrollbar-color: #24516f #071a33;
+}
+
+.sales-meeting-page .layout > aside::-webkit-scrollbar-track,
+.navigator-page .layout > aside::-webkit-scrollbar-track,
+.perepiska-page .layout > aside::-webkit-scrollbar-track {
+    background: #071a33;
+}
+
+.sales-meeting-page .layout > aside::-webkit-scrollbar-thumb,
+.navigator-page .layout > aside::-webkit-scrollbar-thumb,
+.perepiska-page .layout > aside::-webkit-scrollbar-thumb {
+    background: #24516f;
+    border-color: #071a33;
+}

@@ -4,6 +4,8 @@ html {
 }
 
 .account-bar-shell {
+    position: relative;
+    z-index: 30;
     width: 100%;
     background: #06152b;
     /* Не наследовать Inter с /education — иначе ширина пунктов и «жирность» пляшут при FOUT. */
@@ -66,6 +68,121 @@ html {
 
 .account-bar__label {
     color: #9fb3c8;
+}
+
+.account-bar__overview {
+    color: #5ce8ff;
+    font-weight: 600;
+}
+
+.account-bar__link--current {
+    color: #dffaff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Не наследовать оформление details/summary со страниц (perepiska и др.). */
+.account-bar-shell .account-bar__menu {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+.account-bar-shell .account-bar__menu > summary {
+    display: inline;
+    list-style: none;
+    cursor: pointer;
+    color: #5ce8ff;
+    font-weight: 600;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+}
+
+.account-bar__menu {
+    position: relative;
+}
+
+.account-bar__menu[open] {
+    z-index: 2;
+}
+
+.account-bar__menu > summary {
+    list-style: none;
+    cursor: pointer;
+    color: #5ce8ff;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 6px;
+}
+
+.account-bar__menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-bar__menu > summary::after {
+    content: " ▾";
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+.account-bar__menu[open] > summary {
+    color: #dffaff;
+}
+
+.account-bar__menu[open] > summary::after {
+    content: " ▴";
+}
+
+.account-bar__dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 240px;
+    max-width: min(320px, 92vw);
+    padding: 8px 0;
+    background: #0a2544;
+    border: 1px solid rgba(0, 213, 245, 0.25);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.account-bar__dropdown a {
+    display: block;
+    padding: 9px 14px;
+    color: #dceeff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.account-bar__dropdown a:hover {
+    background: rgba(0, 213, 245, 0.12);
+    text-decoration: none;
+    color: #5ce8ff;
+}
+
+.account-bar__dropdown a:focus-visible {
+    background: rgba(0, 213, 245, 0.12);
+    text-decoration: none;
+    color: #5ce8ff;
+    outline: 2px solid #00d5f5;
+    outline-offset: -2px;
+}
+
+.account-bar__dropdown a:focus:not(:focus-visible) {
+    background: transparent;
+    color: #dceeff;
+}
+
+.account-bar__dropdown-link--current {
+    background: rgba(0, 213, 245, 0.18);
+    color: #dffaff;
 }
 
 @media (max-width: 400px) {

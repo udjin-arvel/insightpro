@@ -1,0 +1,92 @@
+body.overview-page {
+    margin: 0;
+    min-height: 100vh;
+    font: 16px/1.55 system-ui, "Segoe UI", Arial, sans-serif;
+    background: #f7fafc;
+    color: #06152b;
+}
+
+.overview-main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+}
+
+.overview-hero {
+    margin-bottom: 36px;
+}
+
+.overview-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f20d1c;
+    font-weight: 700;
+}
+
+.overview-hero h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    line-height: 1.2;
+    color: #06152b;
+}
+
+.overview-hero p {
+    margin: 0;
+    max-width: 640px;
+    color: #41566d;
+}
+
+.overview-section {
+    margin-bottom: 32px;
+}
+
+.overview-section h2 {
+    margin: 0 0 16px;
+    font-size: 1.15rem;
+    color: #071b3b;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e1e8f0;
+}
+
+.overview-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.overview-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #dce4ee;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(6, 21, 43, 0.06);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.overview-card:hover,
+.overview-card:focus-visible {
+    border-color: #00d5f5;
+    box-shadow: 0 8px 28px rgba(0, 213, 245, 0.12);
+    outline: none;
+}
+
+.overview-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #027a94;
+}
+
+.overview-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #41566d;
+}
+
+@media (max-width: 480px) {
+    .overview-main {
+        padding: 22px 14px 40px;
+    }
+}

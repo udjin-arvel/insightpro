@@ -16,6 +16,11 @@ $accountBarCssVer = is_readable($accountBarCssPath) ? (string) filemtime($accoun
     <title><?= $this->e($title ?? 'Навигатор переговоров — INSIGHTPRO × КВАНТ') ?></title>
     <link rel="stylesheet" href="/assets/account-bar.css?v=<?= $this->e($accountBarCssVer) ?>">
     <link rel="stylesheet" href="/assets/navigator.css?v=<?= $this->e($navCssVer) ?>">
+    <?php
+    $sidebarChromePath = dirname(__DIR__, 2) . '/public/assets/sidebar-chrome.css';
+    $sidebarChromeVer = is_readable($sidebarChromePath) ? (string) filemtime($sidebarChromePath) : '1';
+    ?>
+    <link rel="stylesheet" href="/assets/sidebar-chrome.css?v=<?= $this->e($sidebarChromeVer) ?>">
 </head>
 <body class="navigator-page">
 <?php $this->insert('partials/account-bar', [

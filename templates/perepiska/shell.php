@@ -18,6 +18,11 @@ $user = $user ?? null;
     <title><?= $this->e($title ?? 'КВАНТ — переписка, подогрев и запись на презентацию') ?></title>
     <link rel="stylesheet" href="/assets/account-bar.css?v=<?= $this->e($accountBarCssVer) ?>">
     <link rel="stylesheet" href="/assets/perepiska.css?v=<?= $this->e($perepiskaCssVer) ?>">
+    <?php
+    $sidebarChromePath = dirname(__DIR__, 2) . '/public/assets/sidebar-chrome.css';
+    $sidebarChromeVer = is_readable($sidebarChromePath) ? (string) filemtime($sidebarChromePath) : '1';
+    ?>
+    <link rel="stylesheet" href="/assets/sidebar-chrome.css?v=<?= $this->e($sidebarChromeVer) ?>">
 </head>
 <body class="perepiska-page">
 <?php $this->insert('partials/account-bar', [

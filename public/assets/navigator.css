@@ -94,3 +94,12 @@ input[type="checkbox"]{
 .check-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .check-hint{font-size:12px;color:#a9c5df;margin:7px 0}
 
+body.navigator-page .layout>aside{
+  position:sticky;
+  top:0;
+  height:100vh;
+  max-height:100vh;
+  align-self:start;
+  overflow:auto;
+}
+

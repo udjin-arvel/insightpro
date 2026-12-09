@@ -30,8 +30,8 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:px-6 xl:px-8">
         <div className="flex shrink-0 items-center gap-2.5">
           <a
-            href="/profile"
-            aria-label="Личный кабинет"
+            href="/overview"
+            aria-label="Обзор материалов обучения"
             className="flex shrink-0 items-center rounded-lg ring-offset-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
           >
             <img
