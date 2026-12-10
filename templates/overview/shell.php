@@ -20,6 +20,7 @@ $accountBarCssVer = is_readable($assetRoot . '/account-bar.css') ? (string) file
 <main class="overview-main">
 <?php $this->insert('overview/index', [
     'education' => $education ?? [],
+    'rop' => $rop ?? [],
     'tools' => $tools ?? [],
 ]) ?>
 </main>

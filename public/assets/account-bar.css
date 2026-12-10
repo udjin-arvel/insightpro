@@ -48,9 +48,9 @@ html {
 }
 
 .account-bar button {
-    border: 1px solid rgba(0, 213, 245, 0.35);
-    background: transparent;
-    color: #dffaff;
+    border: 1px solid rgba(0, 213, 245, 0.35) !important;
+    background: transparent !important;
+    color: #dffaff !important;
     border-radius: 8px;
     padding: 6px 10px;
     cursor: pointer;
@@ -62,7 +62,8 @@ html {
 
 .account-bar button:hover,
 .account-bar button:focus-visible {
-    color: #dffaff;
+    background: transparent !important;
+    color: #dffaff !important;
     text-decoration: underline;
 }
 
@@ -94,7 +95,7 @@ html {
     display: inline;
     list-style: none;
     cursor: pointer;
-    color: #5ce8ff;
+    color: #5ce8ff !important;
     font-weight: 600;
     font-size: inherit;
     line-height: inherit;
@@ -115,7 +116,7 @@ html {
 .account-bar__menu > summary {
     list-style: none;
     cursor: pointer;
-    color: #5ce8ff;
+    color: #5ce8ff !important;
     font-weight: 600;
     padding: 6px 4px;
     border-radius: 6px;
@@ -132,7 +133,7 @@ html {
 }
 
 .account-bar__menu[open] > summary {
-    color: #dffaff;
+    color: #dffaff !important;
 }
 
 .account-bar__menu[open] > summary::after {

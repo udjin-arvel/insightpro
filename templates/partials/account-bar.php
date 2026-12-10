@@ -30,13 +30,22 @@ $educationLinks = [
     ['href' => '/education', 'label' => 'Курс МПП'],
 ];
 
+$ropLinks = [
+    ['href' => '/rop/readiness', 'label' => 'Оценка готовности к работе'],
+    ['href' => '/rop/skills-map', 'label' => 'Карта знаний и навыков'],
+    ['href' => '/rop/presentation', 'label' => 'Оценка презентации'],
+    ['href' => '/rop/practice', 'label' => 'Оценка практических навыков'],
+];
+
 $toolLinksLoggedIn = [
+    ['href' => '/agents', 'label' => 'Работа с агентами'],
     ['href' => '/navigator', 'label' => 'Навигатор переговоров'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
 ];
 
 $toolLinksGuest = [
+    ['href' => '/login?next=' . rawurlencode('/agents'), 'label' => 'Работа с агентами'],
     ['href' => '/login?next=' . rawurlencode('/navigator'), 'label' => 'Навигатор переговоров'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
@@ -63,6 +72,16 @@ $toolLinksGuest = [
             <summary>Инструменты</summary>
             <div class="account-bar__dropdown" role="menu">
                 <?php foreach ($toolLinksLoggedIn as $link): ?>
+                    <?php $active = $navLinkActive($link['href']); ?>
+                    <a href="<?= $this->e($link['href']) ?>" role="menuitem"<?= $active ? ' class="account-bar__dropdown-link--current" aria-current="page"' : '' ?>><?= $this->e($link['label']) ?></a>
+                <?php endforeach; ?>
+            </div>
+        </details>
+
+        <details class="account-bar__menu">
+            <summary>РОП</summary>
+            <div class="account-bar__dropdown" role="menu">
+                <?php foreach ($ropLinks as $link): ?>
                     <?php $active = $navLinkActive($link['href']); ?>
                     <a href="<?= $this->e($link['href']) ?>" role="menuitem"<?= $active ? ' class="account-bar__dropdown-link--current" aria-current="page"' : '' ?>><?= $this->e($link['label']) ?></a>
                 <?php endforeach; ?>

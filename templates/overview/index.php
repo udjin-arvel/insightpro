@@ -16,6 +16,18 @@
     </div>
 </section>
 
+<section class="overview-section" aria-labelledby="overview-rop-heading">
+    <h2 id="overview-rop-heading">РОП</h2>
+    <div class="overview-grid">
+        <?php foreach ($rop as $item): ?>
+            <a class="overview-card" href="<?= $this->e($item['href']) ?>">
+                <h3><?= $this->e($item['title']) ?></h3>
+                <p><?= $this->e($item['description']) ?></p>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+
 <section class="overview-section" aria-labelledby="overview-tools-heading">
     <h2 id="overview-tools-heading">Инструменты</h2>
     <div class="overview-grid">

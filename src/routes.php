@@ -10,8 +10,10 @@ use App\Controllers\AuthController;
 use App\Controllers\Api\KpApiController;
 use App\Controllers\Api\NavigatorApiController;
 use App\Controllers\Api\PerepiskaApiController;
+use App\Controllers\AgentsController;
 use App\Controllers\CourseController;
 use App\Controllers\FirstDayController;
+use App\Controllers\RopAssessmentController;
 use App\Controllers\GuideController;
 use App\Controllers\KpController;
 use App\Controllers\NavigatorController;
@@ -46,6 +48,8 @@ return function (App $app, Engine $templates): void {
     $firstDay = new FirstDayController($templates);
     $guide = new GuideController($templates);
     $salesMeeting = new SalesMeetingController($templates);
+    $agents = new AgentsController($templates);
+    $ropAssessment = new RopAssessmentController($templates);
     $leadApi = new LeadApiController();
     $guest = new GuestMiddleware('/education');
     $requireAuth = new AuthMiddleware('/login');
@@ -121,6 +125,12 @@ return function (App $app, Engine $templates): void {
     $app->get('/first-day', [$firstDay, 'index'])->add($requireAuth);
     $app->get('/guide', [$guide, 'index'])->add($requireAuth);
     $app->get('/sales-meeting', [$salesMeeting, 'index'])->add($requireAuth);
+
+    $app->get('/agents', [$agents, 'index'])->add($requireAuth);
+    $app->get('/rop/readiness', [$ropAssessment, 'readiness'])->add($requireAuth);
+    $app->get('/rop/skills-map', [$ropAssessment, 'skillsMap'])->add($requireAuth);
+    $app->get('/rop/presentation', [$ropAssessment, 'presentation'])->add($requireAuth);
+    $app->get('/rop/practice', [$ropAssessment, 'practice'])->add($requireAuth);
 
     $educationRoute = $app->get('/education', [$course, 'index']);
     if (PageAccess::educationRequiresAuth()) {

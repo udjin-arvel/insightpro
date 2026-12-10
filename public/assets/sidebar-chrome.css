@@ -2,6 +2,7 @@
 
 .first-day-page .side,
 .guide-page > nav,
+.agents-page .sidebar,
 .sales-meeting-page .layout > aside,
 .navigator-page .layout > aside,
 .perepiska-page .layout > aside {
@@ -10,6 +11,7 @@
 
 .first-day-page .side::-webkit-scrollbar,
 .guide-page > nav::-webkit-scrollbar,
+.agents-page .sidebar::-webkit-scrollbar,
 .sales-meeting-page .layout > aside::-webkit-scrollbar,
 .navigator-page .layout > aside::-webkit-scrollbar,
 .perepiska-page .layout > aside::-webkit-scrollbar {
@@ -18,6 +20,7 @@
 
 .first-day-page .side::-webkit-scrollbar-thumb,
 .guide-page > nav::-webkit-scrollbar-thumb,
+.agents-page .sidebar::-webkit-scrollbar-thumb,
 .sales-meeting-page .layout > aside::-webkit-scrollbar-thumb,
 .navigator-page .layout > aside::-webkit-scrollbar-thumb,
 .perepiska-page .layout > aside::-webkit-scrollbar-thumb {
@@ -50,6 +53,19 @@
 .guide-page > nav::-webkit-scrollbar-thumb {
     background: #c5d4e4;
     border-color: #f3f7fc;
+}
+
+.agents-page .sidebar {
+    scrollbar-color: #8eafc3 #fff;
+}
+
+.agents-page .sidebar::-webkit-scrollbar-track {
+    background: #fff;
+}
+
+.agents-page .sidebar::-webkit-scrollbar-thumb {
+    background: #8eafc3;
+    border-color: #fff;
 }
 
 .sales-meeting-page .layout > aside,

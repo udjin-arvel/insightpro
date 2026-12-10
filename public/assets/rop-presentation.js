@@ -1,0 +1,1 @@
+document.querySelectorAll('.comp').forEach(e=>e.addEventListener('change',()=>{const a=[...document.querySelectorAll('.comp')].map(x=>x.value).filter(x=>x!=='');const s=a.reduce((n,x)=>n+Number(x),0);document.getElementById('total').textContent=`Оценено: ${a.length} из 12 компетенций · Средний балл: ${a.length?(s/a.length).toFixed(2):'—'} · Сумма: ${s} из 36`;}));
