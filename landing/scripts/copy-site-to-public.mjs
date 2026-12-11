@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "dist", "client");
 const dest = path.resolve(root, "..", "public", "_site");
 const indexOut = path.resolve(root, "..", "storage", "landing-index.html");
+const excursionOut = path.resolve(root, "..", "storage", "excursion-index.html");
 
 const siteHtaccess = `# Главная отдаётся только с /. Если index.html остался в каталоге — на корень.
 <IfModule mod_rewrite.c>
@@ -23,6 +24,14 @@ rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
 mkdirSync(path.dirname(indexOut), { recursive: true });
 
+function copyPrerenderPage(relativeHtmlPath, destination) {
+  const from = path.join(src, relativeHtmlPath);
+  if (existsSync(from)) {
+    copyFileSync(from, destination);
+    console.log(`Landing HTML -> ${destination}`);
+  }
+}
+
 for (const entry of readdirSync(src)) {
   if (entry === "index.html") {
     copyFileSync(path.join(src, entry), indexOut);
@@ -37,6 +46,8 @@ for (const entry of readdirSync(src)) {
 }
 
 writeFileSync(path.join(dest, ".htaccess"), siteHtaccess, "utf8");
+
+copyPrerenderPage(path.join("excursion", "index.html"), excursionOut);
 
 console.log(`Copied static assets ${src} -> ${dest}`);
 console.log(`Landing HTML -> ${indexOut}`);

@@ -41,12 +41,18 @@ final class LeadApiController
             return $this->json($response, ['ok' => false, 'errors' => $errors], 422);
         }
 
+        $source = trim((string) ($payload['source'] ?? ''));
+        if ($source !== 'excursion') {
+            $source = 'home';
+        }
+
         $lead = [
             'name' => trim((string) ($payload['name'] ?? '')),
             'company' => trim((string) ($payload['company'] ?? '')),
             'phone' => trim((string) ($payload['phone'] ?? '')),
             'email' => trim((string) ($payload['email'] ?? '')),
             'task' => trim((string) ($payload['task'] ?? '')),
+            'source' => $source,
         ];
 
         try {

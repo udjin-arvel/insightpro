@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, MessageSquare } from "lucide-react";
 import { InsightProWordmark } from "@/components/BrandLogos";
-import { NAV_ITEMS } from "@/lib/landing-data";
+import { NAV_ITEMS, type NavItem } from "@/lib/landing-data";
 import {
   Sheet,
   SheetContent,
@@ -12,9 +12,17 @@ import {
 
 interface LandingHeaderProps {
   onCtaClick: () => void;
+  navItems?: NavItem[];
+  ctaLabel?: string;
+  logoHref?: string;
 }
 
-export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
+export function LandingHeader({
+  onCtaClick,
+  navItems = NAV_ITEMS,
+  ctaLabel = "Обсудить задачи",
+  logoHref = "/excursion",
+}: LandingHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleMobileNav = (href: string) => {
@@ -44,7 +52,7 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
             />
           </a>
           <a
-            href="#top"
+            href={logoHref}
             aria-label="ИНСАЙТПРО — на главную"
             className="flex shrink-0 items-center rounded-lg ring-offset-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
           >
@@ -57,7 +65,7 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
           className="hidden min-w-0 flex-1 items-center justify-center gap-3 lg:flex xl:gap-5"
         >
           <span className="h-5 w-px shrink-0 bg-on-dark/20" aria-hidden="true" />
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -75,7 +83,7 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
             className="cta-button hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold sm:inline-flex"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            <span>Обсудить задачи</span>
+            <span>{ctaLabel}</span>
           </button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -98,7 +106,7 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Мобильная навигация" className="mt-6 flex flex-col gap-1">
-                {NAV_ITEMS.map((item) => (
+                {navItems.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
@@ -122,7 +130,7 @@ export function LandingHeader({ onCtaClick }: LandingHeaderProps) {
                   className="cta-button flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold"
                 >
                   <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                  <span>Обсудить задачи</span>
+                  <span>{ctaLabel}</span>
                 </button>
               </div>
             </SheetContent>

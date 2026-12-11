@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InsightProWordmark } from "@/components/BrandLogos";
-import { COMPANY_INFO, NAV_ITEMS } from "@/lib/landing-data";
+import { COMPANY_INFO, NAV_ITEMS, type NavItem } from "@/lib/landing-data";
 import {
   Dialog,
   DialogContent,
@@ -14,9 +14,16 @@ export type LegalDocType = "policy" | "consent" | null;
 interface LandingFooterProps {
   legalDoc: LegalDocType;
   onOpenLegalDoc: (doc: LegalDocType) => void;
+  navItems?: NavItem[];
+  showEducationLink?: boolean;
 }
 
-export function LandingFooter({ legalDoc, onOpenLegalDoc }: LandingFooterProps) {
+export function LandingFooter({
+  legalDoc,
+  onOpenLegalDoc,
+  navItems = NAV_ITEMS,
+  showEducationLink = true,
+}: LandingFooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -34,21 +41,20 @@ export function LandingFooter({ legalDoc, onOpenLegalDoc }: LandingFooterProps) 
           <div className="border-on-dark/15 lg:col-span-2 lg:border-l lg:pl-6">
             <h3 className="font-display text-sm font-bold text-on-dark">Навигация</h3>
             <ul className="mt-3.5 space-y-2 text-sm text-on-dark-muted">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-cyan-glow"
-                  >
+              {navItems.map((item) => (
+                <li key={`${item.href}-${item.label}`}>
+                  <a href={item.href} className="transition-colors hover:text-cyan-glow">
                     {item.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="/education" className="transition-colors hover:text-cyan-glow">
-                  Курс менеджеров
-                </a>
-              </li>
+              {showEducationLink && (
+                <li>
+                  <a href="/education" className="transition-colors hover:text-cyan-glow">
+                    Курс менеджеров
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

@@ -76,6 +76,28 @@ return function (App $app, Engine $templates): void {
         return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
     });
 
+    $servePrerenderedLanding = static function (Response $response, string $storageFile, string $buildHint): Response {
+        $htmlPath = dirname(__DIR__) . '/storage/' . $storageFile;
+        if (!is_readable($htmlPath)) {
+            $response->getBody()->write(
+                '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ИНСАЙТПРО</title></head>'
+                . '<body><p>Страница не собрана. Выполните <code>npm run build</code> в каталоге <code>landing</code>'
+                . ($buildHint !== '' ? ' (' . $buildHint . ')' : '')
+                . '.</p></body></html>',
+            );
+
+            return $response->withHeader('Content-Type', 'text/html; charset=utf-8')->withStatus(503);
+        }
+
+        $response->getBody()->write((string) file_get_contents($htmlPath));
+
+        return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
+    };
+
+    $app->get('/excursion', static function (Request $request, Response $response) use ($servePrerenderedLanding): Response {
+        return $servePrerenderedLanding($response, 'excursion-index.html', 'маршрут /excursion');
+    });
+
     $app->post('/api/lead', [$leadApi, 'submit']);
 
     $app->get('/privacy', function (Request $request, Response $response) use ($templates): Response {

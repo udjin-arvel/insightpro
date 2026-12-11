@@ -10,7 +10,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 final class LeadMailer
 {
     /**
-     * @param array{name: string, company: string, phone: string, email: string, task: string} $lead
+     * @param array{name: string, company: string, phone: string, email: string, task: string, source?: string} $lead
      */
     public function send(array $lead, string $clientIp): void
     {
@@ -44,10 +44,16 @@ final class LeadMailer
         }
 
         $subjectName = $lead['name'] !== '' ? $lead['name'] : 'без имени';
-        $mail->Subject = 'Заявка с главной — ' . $subjectName;
+        $source = (string) ($lead['source'] ?? 'home');
+        $isExcursion = $source === 'excursion';
+        $mail->Subject = $isExcursion
+            ? 'Заявка на экскурсию — ' . $subjectName
+            : 'Заявка с главной — ' . $subjectName;
 
         $lines = [
-            'Новая заявка с главной страницы insightsales.pro',
+            $isExcursion
+                ? 'Новая заявка на экскурсию insightsales.pro'
+                : 'Новая заявка с главной страницы insightsales.pro',
             '',
             'Имя: ' . $lead['name'],
             'Компания: ' . ($lead['company'] !== '' ? $lead['company'] : '—'),
