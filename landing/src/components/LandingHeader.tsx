@@ -111,6 +111,10 @@ export function LandingHeader({
                     key={item.href}
                     href={item.href}
                     onClick={(e) => {
+                      if (!item.href.startsWith("#")) {
+                        setMobileOpen(false);
+                        return;
+                      }
                       e.preventDefault();
                       handleMobileNav(item.href);
                     }}

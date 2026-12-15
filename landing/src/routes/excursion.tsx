@@ -60,7 +60,7 @@ function ExcursionPage() {
         onCtaClick={scrollToRequest}
         navItems={EXCURSION_HEADER_NAV}
         ctaLabel="Обсудить задачи ↗"
-        logoHref="#top"
+        logoHref="/"
       />
       <main>
         <ExcursionSections onScrollToRequest={scrollToRequest} onScrollToVideo={scrollToVideo} />

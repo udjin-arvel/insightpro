@@ -31,8 +31,8 @@ export interface OutcomeItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: "КВАНТ", href: "/excursion" },
   { label: "О компании", href: "#about" },
-  { label: "КВАНТ", href: "#kvant" },
   { label: "Обучение продажам", href: "#sales-training" },
   { label: "Привлечение клиентов", href: "#client-acquisition" },
   { label: "Голосовой робот", href: "#voice-robot" },
