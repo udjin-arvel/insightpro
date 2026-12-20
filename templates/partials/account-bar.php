@@ -42,6 +42,7 @@ $toolLinksLoggedIn = [
     ['href' => '/navigator', 'label' => 'Навигатор переговоров'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
+    ['href' => '/diagnostic', 'label' => 'Диагностический опросник'],
 ];
 
 $toolLinksGuest = [
@@ -49,6 +50,7 @@ $toolLinksGuest = [
     ['href' => '/login?next=' . rawurlencode('/navigator'), 'label' => 'Навигатор переговоров'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
+    ['href' => '/login?next=' . rawurlencode('/diagnostic'), 'label' => 'Диагностический опросник'],
 ];
 ?>
 <div class="account-bar-shell">

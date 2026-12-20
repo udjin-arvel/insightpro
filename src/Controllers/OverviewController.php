@@ -86,6 +86,11 @@ final class OverviewController
                     'title' => 'Готовые сообщения',
                     'description' => 'Шаблоны переписки, подогрева и записи на презентацию.',
                 ],
+                [
+                    'href' => '/diagnostic',
+                    'title' => 'Диагностический опросник',
+                    'description' => 'Опросник для оценки потенциала привлечения клиентов и запуска пилота.',
+                ],
             ],
         ]);
         $response->getBody()->write($html);

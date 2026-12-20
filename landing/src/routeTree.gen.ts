@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClientAcquisitionRouteImport } from './routes/client-acquisition'
 import { Route as ExcursionRouteImport } from './routes/excursion'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientAcquisitionRoute = ClientAcquisitionRouteImport.update({
+  id: '/client-acquisition',
+  path: '/client-acquisition',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExcursionRoute = ExcursionRouteImport.update({
@@ -25,27 +31,31 @@ const ExcursionRoute = ExcursionRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/client-acquisition': typeof ClientAcquisitionRoute
   '/excursion': typeof ExcursionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/client-acquisition': typeof ClientAcquisitionRoute
   '/excursion': typeof ExcursionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/client-acquisition': typeof ClientAcquisitionRoute
   '/excursion': typeof ExcursionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/excursion'
+  fullPaths: '/' | '/client-acquisition' | '/excursion'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/excursion'
-  id: '__root__' | '/' | '/excursion'
+  to: '/' | '/client-acquisition' | '/excursion'
+  id: '__root__' | '/' | '/client-acquisition' | '/excursion'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClientAcquisitionRoute: typeof ClientAcquisitionRoute
   ExcursionRoute: typeof ExcursionRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client-acquisition': {
+      id: '/client-acquisition'
+      path: '/client-acquisition'
+      fullPath: '/client-acquisition'
+      preLoaderRoute: typeof ClientAcquisitionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/excursion': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClientAcquisitionRoute: ClientAcquisitionRoute,
   ExcursionRoute: ExcursionRoute,
 }
 export const routeTree = rootRouteImport

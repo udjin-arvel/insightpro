@@ -11,6 +11,7 @@ use App\Controllers\Api\KpApiController;
 use App\Controllers\Api\NavigatorApiController;
 use App\Controllers\Api\PerepiskaApiController;
 use App\Controllers\AgentsController;
+use App\Controllers\DiagnosticController;
 use App\Controllers\CourseController;
 use App\Controllers\FirstDayController;
 use App\Controllers\RopAssessmentController;
@@ -49,6 +50,7 @@ return function (App $app, Engine $templates): void {
     $guide = new GuideController($templates);
     $salesMeeting = new SalesMeetingController($templates);
     $agents = new AgentsController($templates);
+    $diagnostic = new DiagnosticController($templates);
     $ropAssessment = new RopAssessmentController($templates);
     $leadApi = new LeadApiController();
     $guest = new GuestMiddleware('/education');
@@ -96,6 +98,10 @@ return function (App $app, Engine $templates): void {
 
     $app->get('/excursion', static function (Request $request, Response $response) use ($servePrerenderedLanding): Response {
         return $servePrerenderedLanding($response, 'excursion-index.html', 'маршрут /excursion');
+    });
+
+    $app->get('/client-acquisition', static function (Request $request, Response $response) use ($servePrerenderedLanding): Response {
+        return $servePrerenderedLanding($response, 'client-acquisition-index.html', 'маршрут /client-acquisition');
     });
 
     $app->post('/api/lead', [$leadApi, 'submit']);
@@ -149,6 +155,7 @@ return function (App $app, Engine $templates): void {
     $app->get('/sales-meeting', [$salesMeeting, 'index'])->add($requireAuth);
 
     $app->get('/agents', [$agents, 'index'])->add($requireAuth);
+    $app->get('/diagnostic', [$diagnostic, 'index'])->add($requireAuth);
     $app->get('/rop/readiness', [$ropAssessment, 'readiness'])->add($requireAuth);
     $app->get('/rop/skills-map', [$ropAssessment, 'skillsMap'])->add($requireAuth);
     $app->get('/rop/presentation', [$ropAssessment, 'presentation'])->add($requireAuth);

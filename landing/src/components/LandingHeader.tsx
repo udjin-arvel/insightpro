@@ -21,7 +21,7 @@ export function LandingHeader({
   onCtaClick,
   navItems = NAV_ITEMS,
   ctaLabel = "Обсудить задачи",
-  logoHref = "/excursion",
+  logoHref = "/",
 }: LandingHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 

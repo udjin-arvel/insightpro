@@ -32,11 +32,11 @@ export interface OutcomeItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "КВАНТ", href: "/excursion" },
-  { label: "О компании", href: "#about" },
+  { label: "Привлечение клиентов", href: "/client-acquisition" },
   { label: "Обучение продажам", href: "#sales-training" },
-  { label: "Привлечение клиентов", href: "#client-acquisition" },
   { label: "Голосовой робот", href: "#voice-robot" },
   { label: "Контакты", href: "#contacts" },
+  { label: "О компании", href: "#about" },
 ];
 
 export const DIRECTIONS: DirectionItem[] = [
