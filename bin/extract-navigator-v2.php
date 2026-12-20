@@ -76,7 +76,7 @@ $sidebarOld = <<<'HTML'
 <div class="nav-core"><button class="nav active" onclick="go('workspace')">Главная</button><button class="nav" onclick="go('dialogue')">Переговоры</button></div>
 HTML;
 $sidebarNew = <<<'HTML'
-<div class="nav-core"><button class="nav active" onclick="go('workspace')">Главная</button><button class="nav" onclick="go('dialogue')">Переговоры</button><a class="nav nav-overview-link" href="/overview">Обзор</a></div>
+<div class="nav-core"><button class="nav active" onclick="go('workspace')">Главная</button><button class="nav" onclick="go('dialogue')">Переговоры</button><a class="nav nav-overview-link" href="/overview">Назад в КВАНТ</a></div>
 HTML;
 
 if (!str_contains($html, $sidebarOld)) {
@@ -89,7 +89,7 @@ $renderNavOld = <<<'HTML'
 onclick="go(\'dialogue\')">Переговоры</button></div><div class="side-title">
 HTML;
 $renderNavNew = <<<'HTML'
-onclick="go(\'dialogue\')">Переговоры</button><a class="nav nav-overview-link" href="/overview">Обзор</a></div><div class="side-title">
+onclick="go(\'dialogue\')">Переговоры</button><a class="nav nav-overview-link" href="/overview">Назад в КВАНТ</a></div><div class="side-title">
 HTML;
 
 if (!str_contains($html, $renderNavOld)) {
@@ -131,6 +131,8 @@ $html = str_replace(
 );
 
 $chromeCss = <<<'CSS'
+html:not(.header-layout-ready) header.navigator-header .header-right > button[data-nav]:not([data-nav="workspace"]),
+html:not(.header-layout-ready) header.navigator-header .more-menu{display:none!important}
 body header.navigator-header{overflow:visible}
 header.navigator-header .header-right{display:flex!important;flex-wrap:nowrap!important;overflow:visible!important;min-width:0;grid-template-columns:none!important;grid-auto-rows:auto!important;width:auto!important}
 header.navigator-header .header-right>button{display:flex!important;align-items:center!important;flex:0 0 auto!important;flex-shrink:0!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:nowrap!important}
@@ -183,10 +185,11 @@ $html = str_replace($needle, $chromeCss . $needle, $html);
 
 $headerLayoutJs = <<<'JS'
 (()=>{
+ const finish=()=>document.documentElement.classList.add('header-layout-ready');
  const headerNav=document.querySelector('header.navigator-header .header-right');
  const more=headerNav?.querySelector('.more-menu');
  const moreList=more?.querySelector('.more-list');
- if(!headerNav||!more||!moreList)return;
+ if(!headerNav||!more||!moreList){finish();return;}
  const gap=4;
  const optional=()=>Array.from(headerNav.querySelectorAll(':scope > button[data-nav]'));
  const movable=()=>optional().filter(b=>b.dataset.nav!=='workspace');
@@ -214,6 +217,7 @@ $headerLayoutJs = <<<'JS'
   if(!overflow)more.removeAttribute('open');
  };
  layout();
+ finish();
  let frame=0;
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(layout);};
  if(typeof ResizeObserver!=='undefined'){
@@ -230,12 +234,19 @@ $headerLayoutJs = <<<'JS'
 })();
 JS;
 
+$headerLayoutScript = '<script>' . $headerLayoutJs . '</script>';
+$headerAfter = "</header>\n<div class=\"shell\">";
+if (!str_contains($html, $headerAfter)) {
+    fwrite(STDERR, "header/shell boundary not found\n");
+    exit(8);
+}
+$html = str_replace($headerAfter, $headerAfter . $headerLayoutScript, $html);
+
 $layoutAnchor = ' window.matchMedia(\'(min-width:1101px)\').addEventListener(\'change\',e=>{if(e.matches)close();});';
 if (!str_contains($html, $layoutAnchor)) {
     fwrite(STDERR, "presentation script anchor not found\n");
-    exit(8);
+    exit(11);
 }
-$html = str_replace($layoutAnchor, $layoutAnchor . $headerLayoutJs, $html);
 
 // insightpro-theme lives at the end of the source file (after ~3k lines of markup). Until it
 // parses, legacy header/aside rules flash. Hoist the block into <head> so v2 chrome applies
