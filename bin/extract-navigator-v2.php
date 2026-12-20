@@ -13,6 +13,48 @@ if (!is_readable($src)) {
 
 $html = (string) file_get_contents($src);
 
+/**
+ * Drop pre-insightpro chrome CSS from the standalone export. The embed uses
+ * #insightpro-theme for header/sidebar/shell; these blocks only caused FOUC.
+ */
+$stripLegacyPresentationCss = static function (string $html): string {
+  $patterns = [
+    '/\n:root\{--ink:#17294b;--red:#c21c3a;--blue:#12366d;--nav:#102c57;--light:#eff4fa;--line:#d5dfeb;--muted:#52647e\}[\s\S]*?\.metric\{color:#c21c3a\}/' => '',
+    '/\n\/\* Шапка: девять равных кнопок[\s\S]*?@media print\{header\{display:none!important\}\}/' => '',
+    '/\n\/\* Контрастные заголовки левой навигации[\s\S]*?@media screen and \(max-width:850px\)\{\n #nav\{overflow-x:auto;[\s\S]*?\n\}\n/' => '',
+    '#</style><style>\.nav-return-controls\{display:flex;[\s\S]*?@media print\{\.nav-return-controls\{display:none!important\}\}\n</style>#' => '</style>',
+  ];
+  foreach ($patterns as $pattern => $replacement) {
+    $next = preg_replace($pattern, $replacement, $html, 1);
+    if ($next !== null) {
+      $html = $next;
+    }
+  }
+
+  $fragments = [
+    'header{background:#24252c;color:white;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--red)}' => '',
+    '.brand{font-weight:900;letter-spacing:1px;font-size:23px}.brand span{color:#ff788b}.subtitle{font-size:12px;color:#c9cbd1}' => '',
+    '.header-right{display:flex;gap:8px;align-items:center}header button{background:#42444e;color:#fff;padding:9px 14px}' => '',
+    '.shell{display:grid;grid-template-columns:235px minmax(0,1fr) 300px;max-width:1800px;margin:auto;min-height:calc(100vh - 82px)}' => '',
+    'aside{padding:19px 13px;background:#fff;border-right:1px solid var(--line);position:sticky;top:82px;height:calc(100vh - 82px);overflow:auto}' => '',
+    '.nav{width:100%;margin:3px 0;background:transparent;text-align:left;padding:11px 12px;color:var(--ink);display:flex;gap:10px;align-items:center}.nav:hover{background:#f5f0f1}.nav.active{background:#f9e9ed;color:#9e1730;font-weight:700;border-left:3px solid var(--red)}' => '',
+    '@media(max-width:850px){header{position:relative;padding:15px}.shell{display:block}aside{height:auto;position:static;display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}aside .side-title,.side-foot{display:none}.nav{width:auto;flex-shrink:0;margin:0}.nav.active{border-left:0;border-bottom:3px solid var(--red)}main{padding:14px}' => '@media(max-width:850px){main{padding:14px}',
+    'aside .nav.active{border-left:0;border-bottom:3px solid #ff6b7b}header{flex-wrap:wrap}.header-right{gap:4px}.header-right button{font-size:12px}' => '',
+    '.compact5 .shell{display:block}.header-right{flex-wrap:wrap}' => '.compact5 .shell{display:block}',
+    ".nav-core{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}\n.nav-core .nav{font-weight:bold}\n.nav-group{border-bottom:1px solid var(--line);padding:3px 0}\n.nav-group summary{cursor:pointer;padding:9px 5px;color:#143b74;font-size:13px;font-weight:700}\n.nav-group .nav{font-size:13px;padding:7px 8px}" => '',
+    '.side-title{margin-top:16px;letter-spacing:.65px}.nav{padding:9px 12px}.form3 label textarea{margin-top:5px}' => '.side-title{margin-top:16px;letter-spacing:.65px}.form3 label textarea{margin-top:5px}',
+    '@media(max-width:1180px){.shell{grid-template-columns:195px minmax(0,1fr) 260px}main{padding:20px 16px}.right{padding:16px 12px}.nav{padding:9px 7px}.grid{grid-template-columns:1fr}}' => '@media(max-width:1180px){.shell{grid-template-columns:195px minmax(0,1fr) 260px}main{padding:20px 16px}.right{padding:16px 12px}.grid{grid-template-columns:1fr}}',
+    '@media(max-width:850px){.flow-home{grid-template-columns:1fr}.nav-core{display:flex;border:0;padding:0;margin:0;gap:4px}.nav-group{min-width:145px;white-space:normal}.nav-core .nav{width:auto}.flow-next{padding:10px}}' => '@media(max-width:850px){.flow-home{grid-template-columns:1fr}.flow-next{padding:10px}}',
+  ];
+  foreach ($fragments as $from => $to) {
+    $html = str_replace($from, $to, $html);
+  }
+
+  return $html;
+};
+
+$html = $stripLegacyPresentationCss($html);
+
 $html = preg_replace(
     '/<link href="data:image\/png;base64,[^"]+" rel="icon"\/>/',
     '<link href="/_site/favicon.png" rel="icon"/>',
@@ -83,12 +125,6 @@ $html = str_replace(
 );
 
 $html = str_replace(
-    'header .header-right{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))',
-    'header:not(.navigator-header) .header-right{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))',
-    $html,
-);
-
-$html = str_replace(
     'header.navigator-header .header-right>button{flex:1;padding:0 12px;font-size:13px}.more-menu{flex:1}',
     'header.navigator-header .header-right>button{flex:0 0 auto;padding:0 8px;font-size:12px}.more-menu{flex:0 0 auto}',
     $html,
@@ -109,10 +145,11 @@ header.navigator-header .more-list{z-index:41}
 .app-identity-home:hover,.app-identity-home:focus-visible{text-decoration:none}
 .app-identity-home .brand,.app-identity-home .subtitle{color:inherit}
 .app-identity-logo{flex-shrink:0;border-radius:6px;object-fit:contain;box-shadow:none;filter:drop-shadow(0 0 .6px rgba(16,44,87,.5)) drop-shadow(0 0 1.5px rgba(16,44,87,.28)) drop-shadow(0 2px 4px rgba(16,44,87,.18))}
+#nav button.nav,#nav a.nav{width:100%;max-width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;background:transparent!important;box-shadow:none!important;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
 #nav .nav-overview-link{text-decoration:none;display:flex;align-items:center;gap:10px}
 #nav .nav-core .nav-overview-link:before{content:'▦';font-size:18px;color:var(--nav-muted);width:20px;text-align:center;line-height:1}
 header.navigator-header .nav-return-controls{align-items:center}
-header.navigator-header .nav-return-controls button{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0 0 2px!important;font:600 17px/1 var(--font-body)!important}
+header.navigator-header .nav-return-controls button{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important;font:600 17px/1 var(--font-body)!important}
 header.navigator-header .more-list .header-overflow-tab{width:100%;justify-content:flex-start;text-align:left;border-radius:6px;padding:11px 12px!important;font:500 13px var(--font-body)!important;height:auto!important;min-height:0!important}
 @media(min-width:1400px){
  body{font-size:15px;line-height:1.58}
@@ -199,6 +236,22 @@ if (!str_contains($html, $layoutAnchor)) {
     exit(8);
 }
 $html = str_replace($layoutAnchor, $layoutAnchor . $headerLayoutJs, $html);
+
+// insightpro-theme lives at the end of the source file (after ~3k lines of markup). Until it
+// parses, legacy header/aside rules flash. Hoist the block into <head> so v2 chrome applies
+// before the first paint.
+$themePattern = '#<style id="insightpro-theme">[\s\S]*?</style>#';
+if (!preg_match($themePattern, $html, $themeMatch)) {
+    fwrite(STDERR, "insightpro-theme style block not found\n");
+    exit(9);
+}
+$themeBlock = $themeMatch[0];
+$html = preg_replace($themePattern, '', $html, 1);
+if (!str_contains($html, '</head>')) {
+    fwrite(STDERR, "</head> not found\n");
+    exit(10);
+}
+$html = preg_replace('#</head>#', $themeBlock . '</head>', $html, 1);
 
 if (!is_dir(dirname($out))) {
     mkdir(dirname($out), 0755, true);
