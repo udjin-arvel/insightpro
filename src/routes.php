@@ -18,6 +18,7 @@ use App\Controllers\RopAssessmentController;
 use App\Controllers\GuideController;
 use App\Controllers\KpController;
 use App\Controllers\NavigatorController;
+use App\Controllers\NavigatorV2Controller;
 use App\Controllers\OverviewController;
 use App\Controllers\PerepiskaController;
 use App\Controllers\ProfileController;
@@ -36,6 +37,7 @@ return function (App $app, Engine $templates): void {
     $auth = new AuthController($templates);
     $course = new CourseController($templates);
     $navigator = new NavigatorController($templates);
+    $navigatorV2 = new NavigatorV2Controller();
     $navigatorApi = new NavigatorApiController();
     $kp = new KpController($templates);
     $kpApi = new KpApiController();
@@ -166,7 +168,9 @@ return function (App $app, Engine $templates): void {
         $educationRoute->add($requireAuth);
     }
 
-    $navigatorRoute = $app->get('/navigator', [$navigator, 'index']);
+    $app->get('/navigator-guide', [$navigator, 'index'])->add($requireAuth);
+
+    $navigatorRoute = $app->get('/navigator', [$navigatorV2, 'index']);
     if (PageAccess::navigatorRequiresAuth()) {
         $navigatorRoute->add($requireAuth);
     }

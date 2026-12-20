@@ -13,7 +13,7 @@ $accountBarCssVer = is_readable($accountBarCssPath) ? (string) filemtime($accoun
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $this->e($title ?? 'Навигатор переговоров — INSIGHTPRO × КВАНТ') ?></title>
+    <title><?= $this->e($title ?? 'Справочник переговоров — INSIGHTPRO × КВАНТ') ?></title>
     <link rel="stylesheet" href="/assets/account-bar.css?v=<?= $this->e($accountBarCssVer) ?>">
     <link rel="stylesheet" href="/assets/navigator.css?v=<?= $this->e($navCssVer) ?>">
     <?php
@@ -25,7 +25,7 @@ $accountBarCssVer = is_readable($accountBarCssPath) ? (string) filemtime($accoun
 <body class="navigator-page">
 <?php $this->insert('partials/account-bar', [
     'user' => $user ?? null,
-    'login_next' => '/navigator',
+    'login_next' => '/navigator-guide',
 ]) ?>
 
 <?php $this->insert('navigator/body.partial') ?>

@@ -21,7 +21,7 @@ final class NavigatorController
     {
         $user = SessionAuth::user();
         $html = $this->templates->render('navigator/shell', [
-            'title' => 'Навигатор переговоров — INSIGHTPRO × КВАНТ',
+            'title' => 'Справочник переговоров — INSIGHTPRO × КВАНТ',
             'user' => $user,
             'csrf_token' => Csrf::token(),
         ]);

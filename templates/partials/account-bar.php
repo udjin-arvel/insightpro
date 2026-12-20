@@ -38,16 +38,18 @@ $ropLinks = [
 ];
 
 $toolLinksLoggedIn = [
-    ['href' => '/agents', 'label' => 'Работа с агентами'],
     ['href' => '/navigator', 'label' => 'Навигатор переговоров'],
+    // ['href' => '/navigator-guide', 'label' => 'Справочник переговоров'],
+    ['href' => '/agents', 'label' => 'Работа с агентами'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
     ['href' => '/diagnostic', 'label' => 'Диагностический опросник'],
 ];
 
 $toolLinksGuest = [
-    ['href' => '/login?next=' . rawurlencode('/agents'), 'label' => 'Работа с агентами'],
     ['href' => '/login?next=' . rawurlencode('/navigator'), 'label' => 'Навигатор переговоров'],
+    // ['href' => '/login?next=' . rawurlencode('/navigator-guide'), 'label' => 'Справочник переговоров'],
+    ['href' => '/login?next=' . rawurlencode('/agents'), 'label' => 'Работа с агентами'],
     ['href' => '/kp', 'label' => 'Конструктор КП'],
     ['href' => '/perepiska', 'label' => 'Готовые сообщения'],
     ['href' => '/login?next=' . rawurlencode('/diagnostic'), 'label' => 'Диагностический опросник'],
